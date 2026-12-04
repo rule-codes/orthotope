@@ -18,15 +18,15 @@ extension `Orthotope Tests` {
             #expect(center.y == 20)
             #expect(extents.width.value == 2)
             #expect(box.contains(Point(x: 12, y: 23), using: displacement))
-            #expect(!box.containsInterior(Point(x: 12, y: 23), using: displacement))
-            #expect(box.containsInterior(Point(x: 10, y: 20), using: displacement))
+            #expect(!box.contains(interior: Point(x: 12, y: 23), using: displacement))
+            #expect(box.contains(interior: Point(x: 10, y: 20), using: displacement))
             #expect(!box.contains(Point(x: 13, y: 20), using: displacement))
         }
 
         @Test func `A zero extent is a degenerate closed box rather than an empty set`() throws {
             let box = Orthotope(center: Point(x: 0, y: 0), halfExtents: try Size(width: 0, height: 2))
             #expect(box.contains(Point(x: 0, y: 1), using: displacement))
-            #expect(!box.containsInterior(Point(x: 0, y: 1), using: displacement))
+            #expect(!box.contains(interior: Point(x: 0, y: 1), using: displacement))
             #expect(!box.contains(Point(x: 1, y: 1), using: displacement))
         }
 
@@ -49,7 +49,7 @@ extension `Orthotope Tests` {
                 throw .overflow
             }
             #expect(throws: Failure.overflow) { try box.contains(Point(x: 1), using: subtract) }
-            #expect(throws: Failure.overflow) { try box.containsInterior(Point(x: 1), using: subtract) }
+            #expect(throws: Failure.overflow) { try box.contains(interior: Point(x: 1), using: subtract) }
         }
 
         @Test func `Frame identity can wrap the whole coordinate representation`() throws {
@@ -64,7 +64,7 @@ extension `Orthotope Tests` {
             let point = Point(coordinates: Vector<0, Int>(repeating: 0))
             let box = Orthotope(center: point, halfExtents: Size<0, Int>.zero)
             #expect(box.contains(point) { _, p in p.coordinates })
-            #expect(box.containsInterior(point) { _, p in p.coordinates })
+            #expect(box.contains(interior: point) { _, p in p.coordinates })
         }
     }
 }
@@ -92,15 +92,27 @@ extension `Orthotope Tests` {
 
 private func encode<let N: Int, Value: Magnitude::Scalar & Encodable>(
     _ value: Orthotope<N, Value>
-) throws -> Data {
-    try JSONEncoder().encode(value)
+) throws(EncodingError) -> Data {
+    do {
+        return try JSONEncoder().encode(value)
+    } catch let error as EncodingError {
+        throw error
+    } catch {
+        preconditionFailure("JSONEncoder throws only EncodingError, not \(error)")
+    }
 }
 
 private func decode<let N: Int, Value: Magnitude::Scalar & Decodable>(
     _ type: Orthotope<N, Value>.Type,
     from data: Data
-) throws -> Orthotope<N, Value> {
-    try JSONDecoder().decode(type, from: data)
+) throws(DecodingError) -> Orthotope<N, Value> {
+    do {
+        return try JSONDecoder().decode(type, from: data)
+    } catch let error as DecodingError {
+        throw error
+    } catch {
+        preconditionFailure("JSONDecoder throws only DecodingError, not \(error)")
+    }
 }
 
 @Test func `Orthotope coding requires only the requested direction`() throws {

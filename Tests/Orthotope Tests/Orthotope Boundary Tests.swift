@@ -55,7 +55,7 @@
                         return result.partialValue
                     }
                 )
-                do {
+                do throws(Failure) {
                     _ = try box.corner(.topRight, using: checked)
                     Issue.record("Expected overflow")
                 } catch {
