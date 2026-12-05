@@ -1,7 +1,7 @@
 public import Point
 import Size
 
-public struct Hypercube<let N: Int, Scalar: Magnitude::Scalar> {
+public struct Hypercube<let N: Int, Scalar: Magnitude.Scalar> {
     public var center: Point<N, Scalar>
     public var halfSide: Magnitude<Scalar>
 

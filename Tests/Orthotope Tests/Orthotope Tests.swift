@@ -90,13 +90,13 @@ extension `Orthotope Tests` {
     }
 }
 
-private func encode<let N: Int, Value: Magnitude::Scalar & Encodable>(
+private func encode<let N: Int, Value: Magnitude.Scalar & Encodable>(
     _ value: Orthotope<N, Value>
 ) throws -> Data {
     try JSONEncoder().encode(value)
 }
 
-private func decode<let N: Int, Value: Magnitude::Scalar & Decodable>(
+private func decode<let N: Int, Value: Magnitude.Scalar & Decodable>(
     _ type: Orthotope<N, Value>.Type,
     from data: Data
 ) throws -> Orthotope<N, Value> {

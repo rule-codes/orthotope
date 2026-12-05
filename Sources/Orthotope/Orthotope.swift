@@ -1,7 +1,7 @@
 public import Point
 public import Size
 
-public struct Orthotope<let N: Int, Scalar: Magnitude::Scalar> {
+public struct Orthotope<let N: Int, Scalar: Magnitude.Scalar> {
     public var center: Point<N, Scalar>
     public var halfExtents: Size<N, Scalar>
 
@@ -24,7 +24,7 @@ extension Orthotope where Scalar: SignedNumeric {
         let offset = try displacement(center, point)
         for i in 0..<N {
             let extent = halfExtents[i].value
-            guard offset[i] >= -extent && offset[i] <= extent else { return false }
+            guard offset[Ordinal(UInt(i))] >= -extent && offset[Ordinal(UInt(i))] <= extent else { return false }
         }
         return true
     }
@@ -36,7 +36,7 @@ extension Orthotope where Scalar: SignedNumeric {
         let offset = try displacement(center, point)
         for i in 0..<N {
             let extent = halfExtents[i].value
-            guard offset[i] > -extent && offset[i] < extent else { return false }
+            guard offset[Ordinal(UInt(i))] > -extent && offset[Ordinal(UInt(i))] < extent else { return false }
         }
         return true
     }
