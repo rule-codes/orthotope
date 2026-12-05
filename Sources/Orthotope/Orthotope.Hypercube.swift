@@ -1,32 +1,35 @@
 public import Point
 import Size
 
-public struct Hypercube<let N: Int, Scalar: Magnitude.Scalar> {
-    public var center: Point<N, Scalar>
-    public var halfSide: Magnitude<Scalar>
+extension Orthotope {
+    /// An orthotope whose half extents are equal on every axis: a center and one half side.
+    public struct Hypercube {
+        public var center: Point<N, Scalar>
+        public var halfSide: Magnitude<Scalar>
 
-    public init(center: Point<N, Scalar>, halfSide: Magnitude<Scalar>) {
-        self.center = center
-        self.halfSide = halfSide
+        public init(center: Point<N, Scalar>, halfSide: Magnitude<Scalar>) {
+            self.center = center
+            self.halfSide = halfSide
+        }
     }
 }
 
-extension Hypercube {
+extension Orthotope.Hypercube {
     public var orthotope: Orthotope<N, Scalar> {
         Orthotope(self)
     }
 }
 
-extension Hypercube: Equatable {}
-extension Hypercube: Hashable where Scalar: Hashable {}
-extension Hypercube: Sendable where Scalar: Sendable {}
+extension Orthotope.Hypercube: Equatable {}
+extension Orthotope.Hypercube: Hashable where Scalar: Hashable {}
+extension Orthotope.Hypercube: Sendable where Scalar: Sendable {}
 
 #if !hasFeature(Embedded)
-    extension Hypercube {
+    extension Orthotope.Hypercube {
         private enum CodingKeys: String, CodingKey { case center, halfSide }
     }
 
-    extension Hypercube: Encodable where Scalar: Encodable {
+    extension Orthotope.Hypercube: Encodable where Scalar: Encodable {
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(center.coordinates, forKey: .center)
@@ -34,7 +37,7 @@ extension Hypercube: Sendable where Scalar: Sendable {}
         }
     }
 
-    extension Hypercube: Decodable where Scalar: Decodable {
+    extension Orthotope.Hypercube: Decodable where Scalar: Decodable {
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.init(
@@ -45,7 +48,7 @@ extension Hypercube: Sendable where Scalar: Sendable {}
     }
 #endif
 
-extension Hypercube {
+extension Orthotope.Hypercube {
 
     public init?(_ orthotope: Orthotope<N, Scalar>) {
         let side: Magnitude<Scalar>
@@ -53,10 +56,11 @@ extension Hypercube {
             side = .zero
         } else {
             side = orthotope.halfExtents[0]
-            for index in 1..<N {
-                guard orthotope.halfExtents[index] == side else { return nil }
-            }
+            guard (1..<N).allSatisfy({ orthotope.halfExtents[$0] == side }) else { return nil }
         }
         self.init(center: orthotope.center, halfSide: side)
     }
 }
+
+@available(*, deprecated, message: "rewrite: Orthotope<$0, $1>.Hypercube")
+public typealias Hypercube<let N: Int, Scalar: Magnitude.Scalar> = Orthotope<N, Scalar>.Hypercube

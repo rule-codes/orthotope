@@ -22,23 +22,30 @@ extension Orthotope where Scalar: SignedNumeric {
         using displacement: (Point<N, Scalar>, Point<N, Scalar>) throws(Failure) -> Vector<N, Scalar>
     ) throws(Failure) -> Bool {
         let offset = try displacement(center, point)
-        for i in 0..<N {
-            let extent = halfExtents[i].value
-            guard offset[Ordinal(UInt(i))] >= -extent && offset[Ordinal(UInt(i))] <= extent else { return false }
+        return (0..<N).allSatisfy { axis in
+            let extent = halfExtents[axis].value
+            return offset[Ordinal(UInt(axis))] >= -extent && offset[Ordinal(UInt(axis))] <= extent
         }
-        return true
     }
 
+    /// Whether `point` lies inside this orthotope and not on its boundary.
+    public func contains<Failure: Swift::Error>(
+        interior point: Point<N, Scalar>,
+        using displacement: (Point<N, Scalar>, Point<N, Scalar>) throws(Failure) -> Vector<N, Scalar>
+    ) throws(Failure) -> Bool {
+        let offset = try displacement(center, point)
+        return (0..<N).allSatisfy { axis in
+            let extent = halfExtents[axis].value
+            return offset[Ordinal(UInt(axis))] > -extent && offset[Ordinal(UInt(axis))] < extent
+        }
+    }
+
+    @available(*, deprecated, renamed: "contains(interior:using:)")
     public func containsInterior<Failure: Swift::Error>(
         _ point: Point<N, Scalar>,
         using displacement: (Point<N, Scalar>, Point<N, Scalar>) throws(Failure) -> Vector<N, Scalar>
     ) throws(Failure) -> Bool {
-        let offset = try displacement(center, point)
-        for i in 0..<N {
-            let extent = halfExtents[i].value
-            guard offset[Ordinal(UInt(i))] > -extent && offset[Ordinal(UInt(i))] < extent else { return false }
-        }
-        return true
+        try contains(interior: point, using: displacement)
     }
 }
 
@@ -70,7 +77,7 @@ extension Orthotope where Scalar: SignedNumeric {
 
 extension Orthotope {
 
-    public init(_ hypercube: Hypercube<N, Scalar>) {
+    public init(_ hypercube: Hypercube) {
         self.init(center: hypercube.center, halfExtents: Size(repeating: hypercube.halfSide))
     }
 }

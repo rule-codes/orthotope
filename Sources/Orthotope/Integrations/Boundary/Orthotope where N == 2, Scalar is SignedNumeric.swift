@@ -1,13 +1,8 @@
 #if Boundary
-    @_exported public import Boundary
-    @_exported public import Point
-    @_exported public import Affine
-    @_exported public import Displacement
-    @_exported public import Coordinate
-    @_exported public import Translation
-    @_exported public import Segment
-    @_exported public import Tagged
-    @_exported public import Vector
+    public import Affine
+    public import Boundary
+    public import Displacement
+    public import Point
 
     extension Orthotope where N == 2, Scalar: SignedNumeric {
 

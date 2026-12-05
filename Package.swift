@@ -25,14 +25,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
     targets: [
-        .testTarget(
-            name: "Orthotope Boundary Tests",
-            dependencies: [
-                .target(name: "Orthotope"),
-                .product(name: "Size", package: "size"),
-            ],
-            path: "Tests/Orthotope Boundary Tests"
-        ),
         .target(
             name: "Orthotope",
             dependencies: [
@@ -53,6 +45,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Orthotope"),
                 .product(name: "Point", package: "point"),
+                .product(name: "Size", package: "size"),
                 .product(name: "Tagged", package: "tagged"),
             ]
         ),

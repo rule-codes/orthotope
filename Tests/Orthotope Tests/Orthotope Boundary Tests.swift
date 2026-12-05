@@ -44,18 +44,18 @@
                     point: Point.init,
                     components: { $0.components },
                     displacement: Displacement.init,
-                    translating: { (value, delta) throws(Failure) in
+                    translating: { value, delta throws(Failure) in
                         let result = value.addingReportingOverflow(delta)
                         guard !result.overflow else { throw .overflow }
                         return result.partialValue
                     },
-                    subtracting: { (a, b) throws(Failure) in
+                    subtracting: { a, b throws(Failure) in
                         let result = b.subtractingReportingOverflow(a)
                         guard !result.overflow else { throw .overflow }
                         return result.partialValue
                     }
                 )
-                do {
+                do throws(Failure) {
                     _ = try box.corner(.topRight, using: checked)
                     Issue.record("Expected overflow")
                 } catch {
