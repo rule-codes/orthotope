@@ -56,7 +56,7 @@ extension Orthotope.Hypercube {
             side = .zero
         } else {
             side = orthotope.halfExtents[0]
-            guard (1..<N).allSatisfy({ orthotope.halfExtents[$0] == side }) else { return nil }
+            guard (1..<N).allSatisfy({ orthotope.halfExtents[Ordinal(UInt($0))] == side }) else { return nil }
         }
         self.init(center: orthotope.center, halfSide: side)
     }
