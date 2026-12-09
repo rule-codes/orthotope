@@ -1,6 +1,6 @@
 # orthotope
 
-Use this package when you need an axis-aligned box in any fixed number of dimensions, stored as a center and non-negative half extents, and want to test points against it or read off its corners without committing to a coordinate frame. Start from `Orthotope<N, Scalar>`; use `Orthotope<N, Scalar>.Hypercube` when every axis has the same half extent. For a round region use the swift-ball package instead, and for a box tied to a geometry frame use the one in swift-geometry.
+Use this package when you need an axis-aligned box in any fixed number of dimensions, stored as a center and non-negative half extents, and want to test points against it or read off its corners without committing to a coordinate frame. Start from `Orthotope<N, Scalar>`; use `Orthotope<N, Scalar>.Hypercube` when every axis has the same half extent. For a round region use the ball package instead, and for a box tied to a geometry frame use the one in geometry.
 
 ## Laws
 
