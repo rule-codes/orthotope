@@ -28,7 +28,6 @@ extension Orthotope where Scalar: SignedNumeric {
         }
     }
 
-    /// Whether `point` lies inside this orthotope and not on its boundary.
     public func contains<Failure: Swift::Error>(
         interior point: Point<N, Scalar>,
         using displacement: (Point<N, Scalar>, Point<N, Scalar>) throws(Failure) -> Vector<N, Scalar>

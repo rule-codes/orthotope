@@ -2,7 +2,6 @@ public import Point
 import Size
 
 extension Orthotope {
-    /// An orthotope whose half extents are equal on every axis: a center and one half side.
     public struct Hypercube {
         public var center: Point<N, Scalar>
         public var halfSide: Magnitude<Scalar>
