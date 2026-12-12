@@ -1,5 +1,8 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
+    import Affine
     import Benchmark
+    import Boundary
+    import Displacement
     import Foundation
     import Orthotope
     import Testing
@@ -32,6 +35,10 @@
                 Benchmark.consume(Orthotope<2, Swift.Double>.Hypercube(box))
             }
             Self.record("Orthotope.Hypercube.orthotope", expected: 0) { Benchmark.consume(cube.orthotope) }
+            let affine = Point<2, Swift.Double>.cartesian
+            Self.record("Orthotope.corner(_:using:)", expected: 0) {
+                Benchmark.consume(box.corner(.topLeft, using: affine))
+            }
             let encoder = JSONEncoder()
             let decoder = JSONDecoder()
             let boxData = try encoder.encode(box)
