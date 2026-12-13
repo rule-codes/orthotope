@@ -38,14 +38,6 @@ extension Orthotope where Scalar: SignedNumeric {
             return offset[Ordinal(UInt(axis))] > -extent && offset[Ordinal(UInt(axis))] < extent
         }
     }
-
-    @available(*, deprecated, renamed: "contains(interior:using:)")
-    public func containsInterior<Failure: Swift::Error>(
-        _ point: Point<N, Scalar>,
-        using displacement: (Point<N, Scalar>, Point<N, Scalar>) throws(Failure) -> Vector<N, Scalar>
-    ) throws(Failure) -> Bool {
-        try contains(interior: point, using: displacement)
-    }
 }
 
 #if !hasFeature(Embedded)

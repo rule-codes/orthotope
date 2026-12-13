@@ -60,6 +60,3 @@ extension Orthotope.Hypercube {
         self.init(center: orthotope.center, halfSide: side)
     }
 }
-
-@available(*, deprecated, message: "rewrite: Orthotope<$0, $1>.Hypercube")
-public typealias Hypercube<let N: Int, Scalar: Magnitude.Scalar> = Orthotope<N, Scalar>.Hypercube
