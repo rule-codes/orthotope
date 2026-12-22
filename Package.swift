@@ -44,8 +44,6 @@ let package = Package(
             name: "Orthotope Tests",
             dependencies: [
                 .target(name: "Orthotope"),
-                .product(name: "Point", package: "point"),
-                .product(name: "Size", package: "size"),
                 .product(name: "Tagged", package: "tagged"),
             ]
         ),
