@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/Orthotope/Integrations/Boundary/Orthotope where N == 2, Scalar is SignedNumeric.swift corner arithmetic",
+    "digest": "484524ee45958843-78ceb02a87faec84",
+    "claim": "precondition",
+    "reason": "SignedNumeric fixes the prefix minus, which can neither throw nor return nothing: it stops where the scalar has no negative of the half extent. A half extent is never below zero, so no integer or floating-point scalar stops here; Orthotope Boundary Tests hold the first value that stops for a scalar without negatives.",
+    "writer": 9742
+  },
+  {
+    "place": "Sources/Orthotope/Integrations/Boundary/Orthotope where N == 2, Scalar is SignedNumeric.swift corner arithmetic",
+    "digest": "6defc45cdca61fc3-78ceb02a87faec84",
+    "claim": "precondition",
+    "reason": "SignedNumeric fixes the prefix minus, which can neither throw nor return nothing: it stops where the scalar has no negative of the half extent, here the height. A half extent is never below zero, so no integer or floating-point scalar stops here; Orthotope Boundary Tests hold the first value that stops for a scalar without negatives, in the same line.",
+    "writer": 9742
+  },
+  {
+    "place": "Sources/Orthotope/Orthotope.swift spans index",
+    "digest": "c796cb5e1ab78641-0dc506347c04c4f3",
+    "claim": "safe",
+    "reason": "axis is an index of extents by `for axis in extents.indices`, and offset is a Vector<N, Scalar> by the signature of spans(_:by:): both hold N components, the N of this Orthotope.",
+    "writer": 9742
+  }
+]

@@ -11,6 +11,19 @@ extension `Orthotope Tests` {
             Vector(x: b.x - a.x, y: b.y - a.y)
         }
 
+        @Test(arguments: [Int.min, -Int.max, -1, 0, 1, Int.max])
+        func `A box as wide as the scalar holds every offset but the one without a negative`(offset: Int) throws {
+            let box = Orthotope(center: Point(x: 0), halfExtents: Size(length: try Magnitude(validating: Int.max)))
+            #expect(box.contains(Point(x: offset)) { $1.coordinates } == (offset >= -Int.max))
+            #expect(box.contains(interior: Point(x: offset)) { $1.coordinates } == (offset > -Int.max && offset < Int.max))
+        }
+
+        @Test func `A box holds no point whose offset is not a number`() throws {
+            let box = Orthotope(center: Point(x: 0.0), halfExtents: Size(length: try Magnitude(validating: 1.0)))
+            #expect(!box.contains(Point(x: .nan)) { $1.coordinates })
+            #expect(!box.contains(interior: Point(x: .nan)) { $1.coordinates })
+        }
+
         @Test func `Center and extents share dimensional public types`() throws {
             let box = Orthotope(center: Point(x: 10, y: 20), halfExtents: try Size(width: 2, height: 3))
             let center: Point<2, Int> = box.center

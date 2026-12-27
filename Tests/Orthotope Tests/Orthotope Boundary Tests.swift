@@ -36,6 +36,40 @@
                 }
             }
 
+            private struct Unsigned: SignedNumeric, Magnitude.Scalar {
+                var value: Int
+
+                init(integerLiteral value: Int) { self.value = value }
+                init?(exactly source: some BinaryInteger) {
+                    guard let value = Int(exactly: source) else { return nil }
+                    self.init(integerLiteral: value)
+                }
+
+                var isFinite: Bool { true }
+                var magnitude: Self { self }
+
+                static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
+                static func + (lhs: Self, rhs: Self) -> Self { Self(integerLiteral: lhs.value + rhs.value) }
+                static func * (lhs: Self, rhs: Self) -> Self { Self(integerLiteral: lhs.value * rhs.value) }
+                static func *= (lhs: inout Self, rhs: Self) { lhs = lhs * rhs }
+                static func - (lhs: Self, rhs: Self) -> Self {
+                    precondition(lhs >= rhs)
+                    return Self(integerLiteral: lhs.value - rhs.value)
+                }
+            }
+
+            private static func corner(_ corner: Boundary.Corner, halfWidth: Unsigned) throws -> Point<2, Unsigned> {
+                let box = Orthotope(center: Point(x: 5, y: 5), halfExtents: try Size<2, Unsigned>(width: halfWidth, height: 0))
+                return box.corner(corner, using: Point<2, Unsigned>.cartesian)
+            }
+
+            @Test(.timeLimit(.minutes(1)))
+            func `A corner stops where the scalar has no negative of the half extent`() async throws {
+                #expect(try Self.corner(.topRight, halfWidth: 1) == Point(x: 6, y: 5))
+                #expect(try Self.corner(.topLeft, halfWidth: 0) == Point(x: 5, y: 5))
+                await #expect(processExitsWith: .failure) { _ = try Self.corner(.topLeft, halfWidth: 1) }
+            }
+
             private enum Failure: Swift.Error { case overflow }
             @Test func `Checked affine failures propagate with their concrete type`() throws {
                 let box = Orthotope(center: Point(x: Int.max, y: 0), halfExtents: try Size<2, Int>(width: 1, height: 0))

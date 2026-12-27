@@ -22,22 +22,22 @@ extension Orthotope where Scalar: SignedNumeric {
         _ point: Point<N, Scalar>,
         using displacement: (Point<N, Scalar>, Point<N, Scalar>) throws(Failure) -> Vector<N, Scalar>
     ) throws(Failure) -> Bool {
-        let offset = try displacement(center, point)
-        return (0..<N).allSatisfy { axis in
-            let extent = halfExtents.dimensions.components[axis].value
-            return offset.components[axis] >= -extent && offset.components[axis] <= extent
-        }
+        spans(try displacement(center, point), by: <=)
     }
 
     public func contains<Failure: Swift::Error>(
         interior point: Point<N, Scalar>,
         using displacement: (Point<N, Scalar>, Point<N, Scalar>) throws(Failure) -> Vector<N, Scalar>
     ) throws(Failure) -> Bool {
-        let offset = try displacement(center, point)
-        return (0..<N).allSatisfy { axis in
-            let extent = halfExtents.dimensions.components[axis].value
-            return offset.components[axis] > -extent && offset.components[axis] < extent
+        spans(try displacement(center, point), by: <)
+    }
+
+    func spans(_ offset: Vector<N, Scalar>, by isWithin: (Scalar.Magnitude, Scalar.Magnitude) -> Bool) -> Bool {
+        let extents = halfExtents.dimensions.components
+        for axis in extents.indices where !isWithin(offset.components[axis].magnitude, extents[axis].value.magnitude) {
+            return false
         }
+        return true
     }
 }
 

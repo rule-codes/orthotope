@@ -51,13 +51,9 @@ extension Orthotope.Hypercube: Sendable where Scalar: Sendable {}
 extension Orthotope.Hypercube {
 
     public init?(_ orthotope: Orthotope<N, Scalar>) {
-        let side: Magnitude<Scalar>
-        if N == 0 {
-            side = .zero
-        } else {
-            side = orthotope.halfExtents[0]
-            guard (1..<N).allSatisfy({ orthotope.halfExtents.dimensions.components[$0] == side }) else { return nil }
-        }
+        let extents = orthotope.halfExtents.dimensions.components
+        let side = extents.isEmpty ? .zero : extents[0]
+        for axis in extents.indices where extents[axis] != side { return nil }
         self.init(center: orthotope.center, halfSide: side)
     }
 }
