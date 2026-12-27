@@ -24,7 +24,7 @@ extension Orthotope where Scalar: SignedNumeric {
     ) throws(Failure) -> Bool {
         let offset = try displacement(center, point)
         return (0..<N).allSatisfy { axis in
-            let extent = halfExtents[Ordinal(UInt(axis))].value
+            let extent = halfExtents.dimensions.components[axis].value
             return offset.components[axis] >= -extent && offset.components[axis] <= extent
         }
     }
@@ -35,7 +35,7 @@ extension Orthotope where Scalar: SignedNumeric {
     ) throws(Failure) -> Bool {
         let offset = try displacement(center, point)
         return (0..<N).allSatisfy { axis in
-            let extent = halfExtents[Ordinal(UInt(axis))].value
+            let extent = halfExtents.dimensions.components[axis].value
             return offset.components[axis] > -extent && offset.components[axis] < extent
         }
     }
