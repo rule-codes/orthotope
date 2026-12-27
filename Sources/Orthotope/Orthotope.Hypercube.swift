@@ -1,5 +1,6 @@
 public import Point
 import Size
+import Vector
 
 extension Orthotope {
     public struct Hypercube {

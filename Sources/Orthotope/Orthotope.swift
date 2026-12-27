@@ -1,5 +1,6 @@
 public import Point
 public import Size
+public import Vector
 
 public struct Orthotope<let N: Int, Scalar: Magnitude.Scalar> {
     public var center: Point<N, Scalar>
