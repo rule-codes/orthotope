@@ -46,7 +46,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Orthotope"),
                 .product(name: "Tagged", package: "tagged"),
-                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Boundary"])),
             ]
         ),
     ],
