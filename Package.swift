@@ -23,6 +23,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/size", branch: "main"),
         .package(url: "https://github.com/rule-codes/point", branch: "main", traits: [.trait(name: "Affine", condition: .when(traits: ["Boundary"]))]),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -45,6 +46,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Orthotope"),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

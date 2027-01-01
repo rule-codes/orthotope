@@ -1,5 +1,6 @@
 #if Boundary
     import Orthotope
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     enum `Orthotope Boundary Tests` {}
@@ -63,7 +64,7 @@
                 return box.corner(corner, using: Point<2, Unsigned>.cartesian)
             }
 
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `A corner stops where the scalar has no negative of the half extent`() async throws {
                 #expect(try Self.corner(.topRight, halfWidth: 1) == Point(x: 6, y: 5))
                 #expect(try Self.corner(.topLeft, halfWidth: 0) == Point(x: 5, y: 5))
