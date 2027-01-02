@@ -12,7 +12,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
         .package(url: "https://github.com/rule-codes/segment", branch: "main"),
         .package(url: "https://github.com/rule-codes/translation", branch: "main"),
-        .package(url: "https://github.com/rule-codes/coordinate", branch: "main"),
         .package(url: "https://github.com/rule-codes/displacement", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/affine",
@@ -33,7 +32,6 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Boundary"])),
                 .product(name: "Segment", package: "segment", condition: .when(traits: ["Boundary"])),
                 .product(name: "Translation", package: "translation", condition: .when(traits: ["Boundary"])),
-                .product(name: "Coordinate", package: "coordinate", condition: .when(traits: ["Boundary"])),
                 .product(name: "Displacement", package: "displacement", condition: .when(traits: ["Boundary"])),
                 .product(name: "Affine", package: "affine", condition: .when(traits: ["Boundary"])),
                 .product(name: "Boundary", package: "boundary", condition: .when(traits: ["Boundary"])),
